@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Customer Support Chatbot</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+display:flex;
+height:100vh;
+}
+
+/* LEFT HISTORY PANEL */
+
+#sidebar{
+width:250px;
+background:#202123;
+color:white;
+padding:10px;
+overflow-y:auto;
+}
+
+#sidebar h3{
+text-align:center;
+}
+
+.history-item{
+padding:8px;
+border-bottom:1px solid #444;
+font-size:14px;
+}
+
+/* RIGHT CHAT AREA */
+
+#main{
+flex:1;
+display:flex;
+flex-direction:column;
+background:#f5f5f5;
+}
+
+#chatbox{
+flex:1;
+overflow-y:auto;
+padding:20px;
+}
+
+.user{
+text-align:right;
+margin:10px;
+color:blue;
+}
+
+.bot{
+text-align:left;
+margin:10px;
+color:green;
+}
+
+#inputArea{
+display:flex;
+padding:10px;
+background:white;
+border-top:1px solid #ccc;
+}
+
+input{
+flex:1;
+padding:10px;
+font-size:16px;
+}
+
+button{
+padding:10px;
+margin-left:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LEFT HISTORY -->
+
+<div id="sidebar">
+<h3>Chat History</h3>
+<div id="historyList"></div>
+</div>
+
+<!-- RIGHT CHAT -->
+
+<div id="main">
+
+<div id="chatbox"></div>
+
+<div id="inputArea">
+<input type="text" id="message" placeholder="Ask something...">
+<button onclick="sendMessage()">Send</button>
+<button onclick="clearChat()">Clear</button>
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+let message=document.getElementById("message").value;
+
+fetch("/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({message:message})
+
+})
+
+.then(response=>response.json())
+
+.then(data=>{
+
+let chatbox=document.getElementById("chatbox");
+let historyList=document.getElementById("historyList");
+
+chatbox.innerHTML="";
+historyList.innerHTML="";
+
+data.history.forEach(chat=>{
+
+chatbox.innerHTML+=`<div class="user">You: ${chat.user}</div>`;
+chatbox.innerHTML+=`<div class="bot">Bot: ${chat.bot}</div>`;
+
+historyList.innerHTML+=`<div class="history-item">${chat.user}</div>`;
+
+});
+
+chatbox.scrollTop=chatbox.scrollHeight;
+
+});
+
+document.getElementById("message").value="";
+
+}
+
+
+function clearChat(){
+
+fetch("/clear",{
+method:"POST"
+})
+
+.then(response=>response.json())
+
+.then(data=>{
+
+document.getElementById("chatbox").innerHTML="";
+document.getElementById("historyList").innerHTML="";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

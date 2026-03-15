@@ -1,0 +1,22 @@
+[
+    {
+        "user": "hi",
+        "bot": "Sorry, I can only answer shopping or product-related questions."
+    },
+    {
+        "user": "hello",
+        "bot": "Sorry, I can only answer shopping or product-related questions."
+    },
+    {
+        "user": "can you please track my order status",
+        "bot": "Sure! Please provide your order number."
+    },
+    {
+        "user": "6987",
+        "bot": "Thanks! Your order #6987 is being processed. (Demo response)"
+    },
+    {
+        "user": "can i pay upi",
+        "bot": "Yes, you can pay using Credit Card, Debit Card, UPI, or Cash on Delivery."
+    }
+]
